@@ -135,13 +135,18 @@ function initCinematicMotion() {
   const sideOffset = smallScreen ? 24 : 64;
   const entries = [];
   const hero = document.querySelector(".hero");
+  const cutaway = document.querySelector(".cutaway");
+  const guides = [...cutaway.querySelectorAll(".diagram-lines")].map((guide) => ({
+    lines: [...guide.querySelectorAll("path")].map((path) => ({ path, length: path.getTotalLength() })),
+    dots: [...guide.querySelectorAll("circle")]
+  }));
   const heroTimeline = gsap.timeline({ paused: true })
-    .fromTo(".hero-copy", { autoAlpha: 0, x: -sideOffset }, { autoAlpha: 1, x: 0, duration: 0.9 })
-    .fromTo(".hero-visual", { autoAlpha: 0, x: sideOffset }, { autoAlpha: 1, x: 0, duration: 0.9 }, 0.06)
+    .fromTo(".hero-copy", { x: -12 }, { x: 0, duration: 0.65 })
+    .fromTo(".hero-visual", { x: 12 }, { x: 0, duration: 0.65 }, 0)
     .fromTo(".hero-benefits li", { autoAlpha: 0, y: 24 },
       { autoAlpha: 1, y: 0, stagger: 0.12, duration: 0.7 }, 0.3)
-    .fromTo(".hero-product-media", { autoAlpha: 0, x: 80, rotation: -12, scale: 0.95 },
-      { autoAlpha: 1, x: 0, rotation: 0, scale: 1, duration: 1.4 }, 0.18);
+    .fromTo(".hero-product-media", { rotation: -6, scale: 0.98 },
+      { rotation: 0, scale: 1, duration: 1 }, 0);
   entries.push({ element: hero, entrance: heroTimeline });
 
   gsap.utils.toArray(".reveal:not(.hero-copy):not(.hero-visual):not(.cutaway)").forEach((element) => {
@@ -159,18 +164,15 @@ function initCinematicMotion() {
     entries.push({ element, entrance });
   });
 
-  const cutaway = document.querySelector(".cutaway");
-  const guides = [...cutaway.querySelectorAll(".diagram-lines")];
   const callouts = [...cutaway.querySelectorAll(".bearing-callouts .callout")];
   const calloutEntries = [];
   callouts.forEach((callout, index) => {
     const entrance = gsap.timeline({ paused: true })
       .fromTo(callout, { autoAlpha: 0, x: index % 2 ? 42 : -42, y: 28, scale: 0.94 },
         { autoAlpha: 1, x: 0, y: 0, scale: 1, duration: 0.8 });
-    guides.forEach((guide) => {
-      const path = guide.querySelectorAll("path")[index];
-      const dot = guide.querySelectorAll("circle")[index];
-      const length = path.getTotalLength();
+    guides.forEach(({ lines, dots }) => {
+      const { path, length } = lines[index];
+      const dot = dots[index];
       entrance.fromTo(path,
         { strokeDasharray: length, strokeDashoffset: length },
         { strokeDashoffset: 0, duration: 0.9 }, 0.15)
@@ -510,7 +512,7 @@ function initBranchLocator() {
     const footerWhatsapp = document.querySelector(".footer-whatsapp");
     footerWhatsapp.href = whatsappUrl;
     footerWhatsapp.querySelector("span").textContent = `WhatsApp ${branch.whatsappLabel}`;
-    footerWhatsapp.setAttribute("aria-label", `WhatsApp ${branch.name}: ${branch.whatsappLabel}`);
+    footerWhatsapp.setAttribute("aria-label", `WhatsApp ${branch.whatsappLabel} — ${branch.name}`);
     const floatingWhatsapp = document.querySelector(".whatsapp-float");
     floatingWhatsapp.href = `${whatsappUrl}?text=${encodeURIComponent("Olá, quero orientação sobre produtos SKF.")}`;
     floatingWhatsapp.setAttribute("aria-label", `Conversar com ${branch.name} pelo WhatsApp (abre em nova aba)`);
@@ -559,40 +561,54 @@ function initBranchLocator() {
     });
   });
 
-  fetch("assets/brasil-ufs.svg")
-    .then((response) => {
-      if (!response.ok) throw new Error("Mapa indisponível");
-      return response.text();
-    })
-    .then((source) => {
-      const svg = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
-      if (svg.localName !== "svg") return;
-      svg.removeAttribute("width");
-      svg.removeAttribute("height");
-      svg.setAttribute("role", "group");
-      svg.setAttribute("aria-label", "Estados com filiais Sueca");
+  function loadInteractiveMap() {
+    fetch("assets/brasil-ufs.svg")
+      .then((response) => {
+        if (!response.ok) throw new Error("Mapa indisponível");
+        return response.text();
+      })
+      .then((source) => {
+        const svg = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
+        if (svg.localName !== "svg") return;
+        svg.removeAttribute("width");
+        svg.removeAttribute("height");
+        svg.setAttribute("role", "group");
+        svg.setAttribute("aria-label", "Estados com filiais Sueca");
 
-      Object.entries(branches).forEach(([key, branch]) => {
-        const path = svg.querySelector(`path[id="${branch.stateCode}"]`);
-        if (!path) return;
-        path.classList.add("has-branch");
-        path.dataset.branch = key;
-        path.setAttribute("role", "button");
-        path.setAttribute("tabindex", "0");
-        path.setAttribute("aria-label", `Selecionar ${branch.name}, ${branch.state}`);
-        path.addEventListener("click", () => selectBranch(key, true));
-        path.addEventListener("keydown", (event) => {
-          if (event.key === "Enter" || event.key === " ") {
-            event.preventDefault();
-            selectBranch(key, true);
-          }
+        Object.entries(branches).forEach(([key, branch]) => {
+          const path = svg.querySelector(`path[id="${branch.stateCode}"]`);
+          if (!path) return;
+          path.classList.add("has-branch");
+          path.dataset.branch = key;
+          path.setAttribute("role", "button");
+          path.setAttribute("tabindex", "0");
+          path.setAttribute("aria-label", `Selecionar ${branch.name}, ${branch.state}`);
+          path.addEventListener("click", () => selectBranch(key, true));
+          path.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              selectBranch(key, true);
+            }
+          });
         });
-      });
 
-      map.replaceChild(svg, map.querySelector(".branch-map-fallback"));
-      selectBranch(selectedBranch);
-    })
-    .catch(() => {});
+        map.replaceChild(svg, map.querySelector(".branch-map-fallback"));
+        selectBranch(selectedBranch);
+      })
+      .catch(() => {});
+  }
+
+  // Keep SVG parsing and interactive setup off the initial rendering path.
+  if (typeof IntersectionObserver === "function") {
+    const mapObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting)) return;
+      mapObserver.disconnect();
+      loadInteractiveMap();
+    }, { rootMargin: "400px 0px" });
+    mapObserver.observe(map);
+  } else {
+    loadInteractiveMap();
+  }
 
   selectBranch("poa");
 
@@ -640,7 +656,7 @@ document.querySelector(".lead-form")?.addEventListener("submit", (event) => {
   const attribution = [...campaign].filter(([key]) => /^utm_(source|medium|campaign|term|content|id)$/.test(key))
     .map(([key, value]) => `${key}: ${value.slice(0, 250)}`);
   const message = [
-    "Olá, quero orientação sobre produtos SKF.",
+    "Olá, gostaria de solicitar um orçamento de produtos SKF.",
     `Nome: ${data.get("nome")}`,
     `WhatsApp: ${data.get("telefone")}`,
     `Aplicação: ${data.get("aplicacao")}`,

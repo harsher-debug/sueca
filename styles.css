@@ -2026,8 +2026,8 @@ summary:focus-visible {
   top: var(--y);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 24px;
+  height: 24px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -2710,7 +2710,7 @@ summary:focus-visible {
   }
 
   .branch-map {
-    width: min(100%, 210px);
+    width: min(100%, 224px);
   }
 
   .branch-tabs button {
@@ -3100,4 +3100,35 @@ summary:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .institutional-cta:hover, .service-link:hover, .portfolio-inquiry .button:hover { transform: none; }
+}
+
+.hero h1 { text-wrap: balance; }
+
+.branch-directory {
+  margin-block: 0 24px;
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: none;
+}
+
+.branch-directory summary,
+.branch-directory[open] summary,
+.branch-directory summary::after,
+.branch-directory a { color: #fff; }
+
+.branch-directory-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 20px 24px;
+  margin: 0;
+  padding: 0 22px 22px;
+  list-style: none;
+}
+
+.branch-directory-list address { margin-top: 6px; font-style: normal; }
+
+@media (max-width: 640px) {
+  .hero { background-image: url("assets/optimized/skf-machining-hero-960.webp"); }
+  .lead-form .button.primary { white-space: normal; }
+  .lead-form .button.primary img { flex-shrink: 0; }
 }

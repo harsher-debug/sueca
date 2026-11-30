@@ -4,8 +4,16 @@ export default {
     // The wildcard is required for /skf?utm_*. Similar prefixes belong to origin.
     if (url.pathname !== '/skf' && !url.pathname.startsWith('/skf/')) return fetch(request);
     if (!['GET', 'HEAD'].includes(request.method)) return new Response('Method not allowed', { status: 405, headers: { Allow: 'GET, HEAD' } });
-    if (url.pathname === '/skf/' || url.pathname === '/skf/index.html') {
-      url.pathname = '/skf';
+    const hasPageAlias = url.pathname === '/skf/' || url.pathname === '/skf/index.html';
+    const needsCanonicalOrigin = url.hostname === 'www.sueca.com.br' ||
+      (url.hostname === 'sueca.com.br' && url.protocol === 'http:');
+    if (hasPageAlias || needsCanonicalOrigin) {
+      if (hasPageAlias) url.pathname = '/skf';
+      if (needsCanonicalOrigin) {
+        url.hostname = 'sueca.com.br';
+        url.protocol = 'https:';
+        url.port = '';
+      }
       return Response.redirect(url.href, 308);
     }
     if (url.pathname === '/skf') url.pathname = '/skf/index.html';

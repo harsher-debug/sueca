@@ -3,6 +3,7 @@
 Run with Python and Pillow: python scripts/optimize-assets.py
 App artwork uses lossless WebP so the screen text is preserved pixel for pixel.
 """
+from argparse import ArgumentParser
 from pathlib import Path
 from io import BytesIO
 from PIL import Image, ImageCms, ImageOps
@@ -30,7 +31,37 @@ ASSET_SETTINGS = [
 ]
 
 
+def seo_variants():
+    OUTPUT.mkdir(exist_ok=True)
+    variants = [
+        ("skf-home-bearing.webp", "skf-home-bearing-640.webp", 640, 91),
+        ("skf-home-bearing.webp", "skf-home-bearing-1000.webp", 1000, 91),
+        ("skf-home-bearing.webp", "skf-home-bearing-1300.webp", 1300, 92),
+        ("skf-machining-hero.webp", "skf-machining-hero-960.webp", 960, 84),
+        ("skf-authenticate-tapered.webp", "skf-authenticate-tapered-960.webp", 960, 93),
+        ("skf-authenticate-tapered.webp", "skf-authenticate-tapered-1536.webp", 1536, 94),
+    ]
+    for source_name, output_name, edge, quality in variants:
+        with Image.open(OUTPUT / source_name) as image:
+            image.thumbnail((edge, edge), Image.Resampling.LANCZOS)
+            image.save(OUTPUT / output_name, "WEBP", quality=quality, method=6)
+
+    with Image.open(ASSETS / "service-maintenance.jpg") as image:
+        ImageOps.exif_transpose(image).convert("RGB").save(
+            OUTPUT / "service-maintenance.webp", "WEBP", quality=85, method=6
+        )
+
+    with Image.open(OUTPUT / "institutional-industrial.webp") as image:
+        share_image = ImageOps.fit(image.convert("RGB"), (1200, 630), Image.Resampling.LANCZOS)
+        share_image.save(OUTPUT / "skf-social-1200.jpg", "JPEG", quality=87, optimize=True)
+
+
 def main():
+    parser = ArgumentParser(description=__doc__)
+    parser.add_argument("--seo-variants", action="store_true", help="Only generate responsive and sharing variants")
+    if parser.parse_args().seo_variants:
+        seo_variants()
+        return
     OUTPUT.mkdir(exist_ok=True)
     before = after = 0
     for name, quality, edge in ASSET_SETTINGS:
@@ -54,6 +85,7 @@ def main():
         after += destination.stat().st_size
         print(f"{name}: {source.stat().st_size // 1024} -> {destination.stat().st_size // 1024} KiB")
     print(f"Total: {before / 1048576:.2f} -> {after / 1048576:.2f} MiB ({(1-after/before)*100:.1f}% smaller)")
+    seo_variants()
 
 
 if __name__ == "__main__":

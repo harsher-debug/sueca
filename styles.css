@@ -3091,18 +3091,6 @@ summary:focus-visible {
 
 .hero h1 { text-wrap: balance; }
 
-.branch-directory {
-  margin-block: 0 24px;
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.06);
-  box-shadow: none;
-}
-
-.branch-directory summary,
-.branch-directory[open] summary,
-.branch-directory summary::after,
-.branch-directory a { color: #fff; }
-
 .branch-directory-list {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));

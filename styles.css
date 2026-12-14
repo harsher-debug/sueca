@@ -1651,23 +1651,7 @@ p {
   flex: 1 1 auto;
 }
 
-.cert-agro-icon {
-  display: grid;
-  place-items: center;
-  width: 104px;
-  height: 104px;
-  margin: -8px 0 55px;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  color: var(--sueca-red);
-  background: #fff;
-}
-
-.cert-agro-icon img {
-  width: 56px;
-  height: 56px;
-  filter: invert(15%) sepia(92%) saturate(2739%) hue-rotate(341deg) brightness(91%) contrast(96%);
-}
+.cert-card .cert-agro-icon { display: block; width: auto; height: 104px; object-fit: contain; }
 
 .cert-card .cert-authorized-logo {
   display: block;
@@ -3021,6 +3005,9 @@ summary:focus-visible {
 }
 .institutional-cta:hover, .service-link:hover, .portfolio-inquiry .button:hover { transform: translateY(-3px); box-shadow: 0 6px 0 rgba(84, 40, 42, 0.18), 0 14px 26px #0002; }
 .institutional-cta:active, .service-link:active, .portfolio-inquiry .button:active { transform: translateY(2px); box-shadow: 0 1px 0 #0002; }
+@media (min-width: 641px) {
+  .skf-force .cutaway { margin-bottom: max(-96px, -8vw); }
+}
 .skf-force { padding-bottom: 0; gap: 12px; }
 .applications { position: relative; isolation: isolate; padding-top: 24px; }
 .applications::before { content: ""; position: absolute; z-index: -1; top: -60px; left: -8%; width: 116%; height: 180px; background: url("assets/sueca-wave.svg") center / 100% 100% no-repeat; opacity: 0.25; pointer-events: none; }

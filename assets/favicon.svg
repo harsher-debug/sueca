@@ -1,0 +1,9 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Sueca</title>
+  <style>
+    .letter { fill: #616062; }
+    @media (prefers-color-scheme: dark) { .letter { fill: #f5f5f5; } }
+  </style>
+  <path fill="#b5181a" d="M10 5h44v13H10z"/>
+  <path class="letter" d="M10 26h44v13H10zM10 47h44v13H10z"/>
+</svg>

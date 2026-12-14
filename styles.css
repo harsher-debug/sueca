@@ -718,6 +718,12 @@ p {
   text-align: left;
 }
 
+@media (min-width: 641px) {
+  .skf-force > .cutaway {
+    margin-bottom: max(-96px, -8vw);
+  }
+}
+
 .section-copy {
   position: relative;
   z-index: 1;

@@ -1651,8 +1651,7 @@ p {
   flex: 1 1 auto;
 }
 
-.cert-card .cert-agro-icon { display: block; width: auto; height: 104px; object-fit: contain; }
-
+.cert-card .cert-agro-icon,
 .cert-card .cert-authorized-logo {
   display: block;
   width: 180px;

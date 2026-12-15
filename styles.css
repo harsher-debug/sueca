@@ -411,7 +411,7 @@ a {
   min-height: min(780px, calc(100dvh - 96px));
   align-items: center;
   padding: 116px max(18px, calc((100vw - 1280px) / 2)) 110px;
-  background: #14212a url("assets/optimized/skf-machining-hero.webp") center center / cover no-repeat;
+  background: #14212a url("assets/optimized/rolamento-fundo.webp") center center / cover no-repeat;
 }
 
 .hero::before {
@@ -3102,7 +3102,7 @@ summary:focus-visible {
 .branch-directory-list address { margin-top: 6px; font-style: normal; }
 
 @media (max-width: 640px) {
-  .hero { background-image: url("assets/optimized/skf-machining-hero-960.webp"); }
+  .hero { background-image: url("assets/optimized/rolamento-fundo-960.webp"); }
   .lead-form .button.primary { white-space: normal; }
   .lead-form .button.primary img { flex-shrink: 0; }
 }

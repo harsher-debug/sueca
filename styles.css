@@ -947,7 +947,22 @@ p {
 }
 
 .certifications {
-  padding-bottom: 28px;
+  --cert-fade: clamp(56px, 7vw, 96px);
+  position: relative;
+  isolation: isolate;
+  padding-bottom: calc(28px + var(--cert-fade));
+}
+
+.certifications::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, #f5f7f8 calc(100% - var(--cert-fade)), transparent);
+  pointer-events: none;
 }
 
 .portfolio {

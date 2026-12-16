@@ -534,7 +534,7 @@ h1 {
   text-transform: none;
 }
 
-.hero h1 span { color: var(--sueca-red); }
+.hero h1 span { display: block; color: var(--sueca-red); }
 
 .hero-flow {
   position: absolute;

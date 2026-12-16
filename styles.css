@@ -950,6 +950,7 @@ p {
   --cert-fade: clamp(56px, 7vw, 96px);
   position: relative;
   isolation: isolate;
+  padding-top: calc(24px + var(--cert-fade));
   padding-bottom: calc(28px + var(--cert-fade));
 }
 
@@ -961,7 +962,7 @@ p {
   left: 50%;
   width: 100vw;
   transform: translateX(-50%);
-  background: linear-gradient(to bottom, #f5f7f8 calc(100% - var(--cert-fade)), transparent);
+  background: linear-gradient(to bottom, transparent, #f5f7f8 var(--cert-fade), #f5f7f8 calc(100% - var(--cert-fade)), transparent);
   pointer-events: none;
 }
 

@@ -954,6 +954,27 @@ p {
   padding-top: 28px;
 }
 
+.portfolio,
+.faq {
+  --photo-transition: clamp(56px, 7vw, 96px);
+  position: relative;
+  isolation: isolate;
+  padding-bottom: calc(24px + var(--photo-transition));
+}
+
+.portfolio::before,
+.faq::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, #f5f7f8 calc(100% - var(--photo-transition)), transparent);
+  pointer-events: none;
+}
+
 .section-heading {
   max-width: 790px;
   margin-bottom: 36px;
@@ -1043,6 +1064,7 @@ p {
 
 .product-card {
   position: relative;
+  box-shadow: 0 3px 0 #dce1e4, 0 8px 18px rgba(17, 35, 52, 0.1);
   overflow: hidden;
   display: flex;
   flex-direction: column;

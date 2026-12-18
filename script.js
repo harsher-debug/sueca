@@ -561,55 +561,6 @@ function initBranchLocator() {
     });
   });
 
-  function loadInteractiveMap() {
-    fetch("assets/brasil-ufs.svg")
-      .then((response) => {
-        if (!response.ok) throw new Error("Mapa indisponível");
-        return response.text();
-      })
-      .then((source) => {
-        const svg = new DOMParser().parseFromString(source, "image/svg+xml").documentElement;
-        if (svg.localName !== "svg") return;
-        svg.removeAttribute("width");
-        svg.removeAttribute("height");
-        svg.setAttribute("role", "group");
-        svg.setAttribute("aria-label", "Estados com filiais Sueca");
-
-        Object.entries(branches).forEach(([key, branch]) => {
-          const path = svg.querySelector(`path[id="${branch.stateCode}"]`);
-          if (!path) return;
-          path.classList.add("has-branch");
-          path.dataset.branch = key;
-          path.setAttribute("role", "button");
-          path.setAttribute("tabindex", "0");
-          path.setAttribute("aria-label", `Selecionar ${branch.name}, ${branch.state}`);
-          path.addEventListener("click", () => selectBranch(key, true));
-          path.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-              event.preventDefault();
-              selectBranch(key, true);
-            }
-          });
-        });
-
-        map.replaceChild(svg, map.querySelector(".branch-map-fallback"));
-        selectBranch(selectedBranch);
-      })
-      .catch(() => {});
-  }
-
-  // Keep SVG parsing and interactive setup off the initial rendering path.
-  if (typeof IntersectionObserver === "function") {
-    const mapObserver = new IntersectionObserver((entries) => {
-      if (!entries.some((entry) => entry.isIntersecting)) return;
-      mapObserver.disconnect();
-      loadInteractiveMap();
-    }, { rootMargin: "400px 0px" });
-    mapObserver.observe(map);
-  } else {
-    loadInteractiveMap();
-  }
-
   selectBranch("poa");
 
   function findNearbyBranch() {

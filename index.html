@@ -37,6 +37,8 @@
     <link rel="preload" href="assets/optimized/rolamento-fundo-960.webp" as="image" media="(max-width: 640px)" fetchpriority="high" />
     <link rel="preload" href="assets/optimized/rolamento-fundo.webp" as="image" media="(width > 640px)" fetchpriority="high" />
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="assets/footer-refinements.css" />
+    <script defer src="assets/whatsapp-visibility.js"></script>
     <script defer src="assets/vendor/gsap.min.js"></script>
     <script defer src="assets/vendor/ScrollTrigger.min.js"></script>
     <script defer src="script.js"></script>
@@ -583,8 +585,8 @@
       <div class="footer-inner">
         <div class="footer-heading">
           <p class="eyebrow">Sueca pelo Brasil</p>
-          <h2>Encontre sua filial.</h2>
-          <p>Atendimento em todo o Brasil, com matriz em Porto Alegre (RS) e filiais em Curitiba (PR), São Paulo (SP), Cuiabá (MT) e Goiânia (GO).</p>
+          <h2>Encontre<br />sua filial.</h2>
+          <p>Cinco unidades para atender sua operação com produtos e suporte técnico em todo o Brasil.</p>
           <div class="branch-location">
             <p id="branch-location-status" role="status">Permita o acesso à sua localização para encontrar a filial mais próxima, ou escolha uma unidade abaixo.</p>
             <button id="branch-location-retry" type="button">Usar minha localização</button>
@@ -594,12 +596,12 @@
         <div class="footer-locator">
           <div class="branch-map-column">
             <div class="branch-map" id="branch-map" aria-label="Mapa das filiais da Sueca no Brasil">
-              <img class="branch-map-fallback" src="assets/brasil-ufs.svg" alt="Mapa do Brasil" width="440" height="440" loading="lazy" />
-              <button class="map-pin is-active" type="button" data-branch="poa" style="--x:58.1%;--y:90.5%" aria-label="Selecionar matriz Porto Alegre, Rio Grande do Sul" aria-pressed="true"><span>RS</span></button>
-              <button class="map-pin" type="button" data-branch="curitiba" style="--x:58.7%;--y:79%" aria-label="Selecionar filial Curitiba, Paraná" aria-pressed="false"><span>PR</span></button>
-              <button class="map-pin" type="button" data-branch="sp" style="--x:69.8%;--y:73.9%" aria-label="Selecionar filial São Paulo" aria-pressed="false"><span>SP</span></button>
-              <button class="map-pin" type="button" data-branch="cuiaba" style="--x:45.6%;--y:53.5%" aria-label="Selecionar filial Cuiabá, Mato Grosso" aria-pressed="false"><span>MT</span></button>
-              <button class="map-pin" type="button" data-branch="goiania" style="--x:63.1%;--y:56.3%" aria-label="Selecionar filial Goiânia, Goiás" aria-pressed="false"><span>GO</span></button>
+              <img class="branch-map-fallback" src="assets/mapa-rodape.png" alt="Mapa do Brasil com as unidades da Sueca" width="1254" height="706" loading="lazy" />
+              <button class="map-pin is-active" type="button" data-branch="poa" style="--x:52.24%;--y:81.85%" aria-label="Selecionar matriz Porto Alegre, Rio Grande do Sul" aria-pressed="true"><span>RS</span></button>
+              <button class="map-pin" type="button" data-branch="curitiba" style="--x:54.58%;--y:66.11%" aria-label="Selecionar filial Curitiba, Paraná" aria-pressed="false"><span>PR</span></button>
+              <button class="map-pin" type="button" data-branch="sp" style="--x:59.17%;--y:60.74%" aria-label="Selecionar filial São Paulo" aria-pressed="false"><span>SP</span></button>
+              <button class="map-pin" type="button" data-branch="cuiaba" style="--x:45.63%;--y:38.06%" aria-label="Selecionar filial Cuiabá, Mato Grosso" aria-pressed="false"><span>MT</span></button>
+              <button class="map-pin" type="button" data-branch="goiania" style="--x:55.73%;--y:43.33%" aria-label="Selecionar filial Goiânia, Goiás" aria-pressed="false"><span>GO</span></button>
             </div>
             <p class="map-caption">Sul, Sudeste e Centro-Oeste</p>
           </div>
